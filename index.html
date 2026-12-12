@@ -54,7 +54,9 @@ section.tab{display:none}section.tab.on{display:block}
 <li><a href="#mapa">Mapa</a></li><li><a href="#resumo">Resumo executivo</a></li><li><a href="#sucesso">Casos de sucesso</a></li><li><a href="#grupos">Grupos de prioridade</a></li><li><a href="#politicas">CAF · PAA · PNAE</a></li><li><a href="#embrapa">Embrapa</a></li><li><a href="#fontes">Fontes e método</a></li>
 </ul></nav>
 <p id="aviso" class="src" style="margin:0;padding:6px 2rem;background:#fff1c7;display:none"></p>
-
+<!--
+Aluisio Pereira - Pesquisador Ciência de Dados - Embrapa Maranhão
+-->
 <style>
 #mapa{position:relative;height:calc(100dvh - 116px);min-height:560px;background:var(--cinza-fundo);overflow:hidden}
 #lmap{position:absolute;inset:0;background:#e9eef3;z-index:0}
@@ -92,7 +94,9 @@ section.tab{display:none}section.tab.on{display:block}
 <div class="det" id="det" aria-live="polite"></div>
 </section>
 <div id="tip" role="tooltip"></div>
-
+<!--
+Aluisio Pereira - Pesquisador Ciência de Dados - Embrapa Maranhão
+-->
 <style>
 .banner{background:#00264c;color:#fff;padding:36px 0 40px}.banner h1{color:#fff;font-size:clamp(26px,3.6vw,40px);max-width:24ch;margin:6px 0 10px}.banner p{color:#b4d0e7;max-width:76ch;margin:0}
 .banner .chapeu{color:#b4d0e7}
@@ -136,7 +140,9 @@ section.tab{display:none}section.tab.on{display:block}
 <div class="scroll" style="max-height:70vh"><table id="s_tab"></table></div>
 <p class="src" id="s_nota"></p>
 </div></section>
-
+<!--
+Aluisio Pereira - Pesquisador Ciência de Dados - Embrapa Maranhão
+-->
 <style>
 #nuvem{width:100%;height:520px;display:block;background:var(--cinza-fundo);border-radius:8px}
 #nuvem text{fill:var(--meta);font-size:12px}#nuvem .ax{stroke:#8e8e8d}
@@ -253,7 +259,9 @@ const GN=['','Prioridade 1 · máxima','Prioridade 2 · alta','Prioridade 3 · m
 const GC=['','#b3261e','#f39325','#3a74b0','#00773d'];
 const SM=1212;
 const EMB={'2111300':['Transferência de tecnologias para a AF de São Luís e Itapecuru-Mirim (2023–2027)','Agricultura urbana e periurbana na Região Metropolitana de São Luís (2019–2021)'],'2105401':['Transferência de tecnologias para a AF de São Luís e Itapecuru-Mirim (2023–2027)','Publicação: variedades de mandioca para a AF de Itapecuru-Mirim (2004)'],'2100204':['Diagnóstico de produtores de mandioca em comunidades quilombolas de Alcântara (2018–2020)'],'2103000':['Transferência de tecnologia e inclusão produtiva em Caxias (2014–2017)'],'2102754':['Transferência de tecnologia em comunidades tradicionais de Capinzal do Norte e Santo Antônio dos Lopes (2012–2014)'],'2110302':['Transferência de tecnologia em comunidades tradicionais de Capinzal do Norte e Santo Antônio dos Lopes (2012–2014)'],'2101400':['Viabilidade da certificação ambiental da soja em Balsas (2013–2015)'],'2112407':['Seleção clonal de abacaxi de Turiaçu (2013–2016)'],'2111409':['Publicações: boas práticas de famílias agroextrativistas de São Luís Gonzaga do Maranhão (2020)']};
-
+/*--
+Aluisio Pereira - Pesquisador Ciência de Dados - Embrapa Maranhão
+--*/
 /* ---------- indicadores (camadas) ---------- */
 const IND={
  d:{l:'Variação do risco de insegurança alimentar 2024→2025 (p.p.)',f:pp,div:true,src:'CadINSAN/MDS'},
@@ -297,6 +305,9 @@ function cor(k,v,q){
  if(IND[k].div){const a=Math.min(1,Math.abs(v)/10);return mix('#ffffff',v<0?'#00773d':'#b3261e',.25+a*.75)}
  return SEQ[q.filter(t=>v>t).length];
 }
+ /*--
+Aluisio Pereira - Pesquisador Ciência de Dados - Embrapa Maranhão
+--*/
 /* fundos do mapa (Esri e OpenStreetMap) */
 const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
 const AT_ESRI='Fundo: Esri, Maxar, Earthstar Geographics, USGS';
@@ -361,6 +372,9 @@ $('opac').oninput=e=>{OPAC=e.target.value/100;draw()};
 $('filtros').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);on?F.chips.add(k):F.chips.delete(k);draw()};
 $('busca').onchange=e=>{const r=R.find(r=>norm(r.n)===norm(e.target.value));if(r){location.hash='mapa';ficha(r.c);if(MAP&&PATHS[r.c])setTimeout(()=>MAP.fitBounds(PATHS[r.c].getBounds(),{maxZoom:10}),80)}};
 
+ /*--
+Aluisio Pereira - Pesquisador Ciência de Dados - Embrapa Maranhão
+--*/
 /* ---------- resumo ---------- */
 const sum=(k)=>R.reduce((s,r)=>s+r[k],0);
 const f24=sum('f24'),f25=sum('f25'),c24=sum('cad24'),c25=sum('cad25');
@@ -438,7 +452,10 @@ $('nuvem').addEventListener('mouseleave',()=>tip.style.display='none');
 $('nuvem').addEventListener('click',e=>{const c=e.target.closest('circle');if(c){location.hash='mapa';setTimeout(()=>{ficha(c.dataset.c);if(MAP&&PATHS[c.dataset.c])MAP.fitBounds(PATHS[c.dataset.c].getBounds(),{maxZoom:9})},120)}});
 new ResizeObserver(()=>{if($('grupos').classList.contains('on'))nuvem()}).observe($('nuvem'));
 
-/* ---------- CAF regional, Embrapa, fontes ---------- */
+/*--
+Aluisio Pereira - Pesquisador Ciência de Dados - Embrapa Maranhão
+--*/
+ /* ---------- CAF regional, Embrapa, fontes ---------- */
 $('cafreg').innerHTML=[['Nordeste',2478394],['Norte',431418],['Sul',387190],['Sudeste',359563],['Centro-Oeste',120759]].map(([l,v])=>`<div class="barra"><span>${l}</span><i style="width:${v/2478394*100}%;background:#3a74b0"></i><b class="num">${nf(v)}</b></div>`).join('');
 const PJ=[['Práticas agropecuárias para inovação de sistemas ILPF com o babaçu como componente florestal','Aelton Biasi Giroldo','jun/2020 – mar/2027'],['Certificação socioambiental e pagamentos por serviços ambientais em áreas de babaçu','Vera Maria Gouveia','dez/2023 – nov/2027'],['Transferência de tecnologias da Embrapa para a agricultura familiar de São Luís e Itapecuru-Mirim','João Batista Zonta','dez/2023 – mai/2027'],['Ações de PD&I para a região do Matopiba','Dirceu Klepker','mar/2024 – fev/2028'],['Sisteminha Comunidades: segurança alimentar em territórios tradicionais','Luiz Carlos Guilherme','nov/2023 – out/2027'],['Inovação na ILPF com babaçu para recuperar pastagens na Mata de Cocais','Joaquim Bezerra Costa','dez/2024 – nov/2027'],['Transferência de tecnologia em áreas urbanas e periurbanas com o Sisteminha','Guilhermina Maria Vieira Cayres','nov/2024 – out/2028'],['Tecnologias de impacto social para a cadeia de valor do babaçu na Amazônia Maranhense','Guilhermina Maria Vieira Cayres','set/2025 – ago/2028'],['Manejo integrado com bioinsumos contra patógenos de solo na soja no Matopiba','Dirceu Klepker','fev/2026 – jan/2029'],['Cadeias da mandioca e do tomate na agricultura familiar do Maranhão','Humberto Sampaio de Araujo','jan/2026 – dez/2027']];
 $('proj').innerHTML=PJ.map(([t,r,d])=>`<p style="border-left:4px solid #3a74b0;padding-left:12px;margin:0 0 12px"><b>${t}</b><br><span class="src">${r} · ${d}</span></p>`).join('');
