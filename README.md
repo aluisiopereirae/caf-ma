@@ -45,7 +45,7 @@ Em resumo: a melhora é ampla, mas desigual. Os 11 municípios com 5% ou mais de
 
 **Grupos de prioridade:** agrupamento estatístico (k-médias) em quatro níveis, mostrado como nuvens de pontos, com a distribuição por região intermediária do IBGE.
 
-**CAF · PAA · PNAE:** carregamento de planilhas oficiais (.xlsx, .xls, .csv). A plataforma reconhece o município pelo código IBGE ou pelo nome, filtra o Maranhão, cria camadas no mapa e, para séries com ano, calcula a variação entre o primeiro e o último ano. Tudo é processado no navegador, sem envio de dados.
+**CAF · PAA · PNAE:** dados já embutidos. CAF por município (MDA, out/2026, com comparação jul/2024 → out/2026 quando a coluna é a mesma), PNAE por prefeitura de 2011 a 2022 (FNDE) e PAA, total do Maranhão por ano de 2011 a 2025 (MDS, VIS DATA).
 
 **Embrapa:** projetos em execução da Embrapa Cocais e publicações sobre a agricultura familiar maranhense.
 
@@ -84,7 +84,7 @@ Pequenas diferenças:
 
 - O CadINSAN é uma **estimativa de risco** feita por modelo estatístico. O MDS recalibrou o modelo entre as edições de 2024 e 2025, então parte da variação pode vir dessa recalibração. Use a comparação entre municípios para decidir onde investigar.
 - Correlação não é causa. As diferenças entre grupos indicam hipóteses, não comprovam o efeito de uma política.
-- Os dados municipais de CAF, PAA, PNAE e da série de extrema pobreza do CadÚnico não estão embutidos. O site do MDA bloqueia acesso automatizado, o serviço de dados do MDS estava fora do ar em dez/2026 e o FNDE publica o PNAE só num painel Power BI. Esses dados entram pelo carregamento de planilhas na plataforma.
+- O PAA está como total estadual: o VIS DATA não estava disponível por município. A série de extrema pobreza do CadÚnico não está embutida. O PNAE vai até 2022, último ano publicado pelo FNDE, e os dados são preliminares.
 
 ## Como usar
 
@@ -94,9 +94,47 @@ A plataforma é um único arquivo `index.html`, com todos os dados embutidos. N�
 
 **No GitHub Pages:**
 
-1. Crie o repositório `caf-ma` e envie o `index.html`, o `README.md` e o `LICENSE`.
+1. Crie o repositório `caf-ma` e envie o `index.html`, o `observatorio_caf_maranhao.ipynb`, o `dados_municipios_maranhao.csv`, o `README.md` e o `LICENSE`.
 2. Em **Settings → Pages**, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)`.
 3. O site fica disponível em `https://aluisiopereirae.github.io/caf-ma/`.
+
+## Notebook do CAF (Google Colab)
+
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aluisiopereirae/caf-ma/blob/main/observatorio_caf_maranhao.ipynb)
+
+O `observatorio_caf_maranhao.ipynb` integra as planilhas mensais do CAF publicadas pelo MDA (jul/2024 a out/2026) à plataforma:
+
+1. baixa cada link (as páginas de 2024 são lidas em busca dos arquivos ou das tabelas). Se o gov.br recusar o acesso a partir do Colab, aceita o upload manual;
+2. inspeciona cada arquivo e aba, detectando o cabeçalho e as colunas de código IBGE, município e UF;
+3. padroniza o Brasil inteiro em formato longo (mês × município × indicador) e reconhece o município pelo código ou pelo nome + UF;
+4. confere a qualidade: municípios por UF e por mês, e a soma dos municípios contra o total da UF quando a planilha traz esse total;
+5. compara as UFs pela relação CAF ÷ estabelecimentos da agricultura familiar (Censo Agro 2017, API do IBGE) e destaca o Maranhão;
+6. cruza o Maranhão com `dados_municipios_maranhao.csv` (CadINSAN, grupos de prioridade, quilombolas, indígenas, renda) e lista os municípios das prioridades 1 e 2 com cobertura do CAF abaixo da mediana;
+7. grava as camadas no bloco `<script id="extra">` do `index.html` e gera um `.zip` com os CSV, os gráficos e o `index.html` integrado.
+
+Cuidados que o notebook toma com as planilhas:
+
+- colunas com nomes parecidos ("Total" e "TOTAL") viram camadas separadas;
+- códigos (IBGE, CNPJ) não viram indicador;
+- quando o município tem várias linhas na mesma aba (uma por organização), as contagens são somadas e os percentuais são retirados;
+- a mesma coluna em abas diferentes com valores diferentes fica separada pelo nome da aba;
+- variações maiores que 10 vezes no período não são gravadas, porque indicam mudança de definição da coluna;
+- o indicador principal é a coluna "Total" que confere com Rural + Urbano + Periurbano.
+
+Nenhum valor é estimado: o que a planilha oficial não traz fica vazio.
+
+## PNAE e PAA no notebook
+
+- **PNAE:** o notebook baixa as 12 planilhas anuais do FNDE (2011 a 2022), fica só com as prefeituras do Maranhão, recalcula o percentual de compras da agricultura familiar e confere com o publicado. A plataforma mostra a série anual, o gráfico do mínimo legal de 30% e quantas prefeituras atingiram o mínimo em cada ano. Os dados são preliminares, segundo o FNDE, e não há planilha publicada depois de 2022.
+- **PAA:** a fonte municipal oficial é a API MiSocial do MDS. O notebook tenta lê-la e, se estiver fora do ar, avisa e segue. Os dados também podem ser exportados do VIS DATA e carregados na aba da plataforma.
+
+## Aba CAF · PAA · PNAE
+
+- **Gráficos e comparações:** séries no tempo (CAF, PNAE de 2011 a 2022 e PAA de 2011 a 2025), todas as séries juntas em índice (primeiro período = 100), o gráfico do mínimo legal de 30% do PNAE com o número de prefeituras que o atingiram, a composição do CAF, a comparação por grupos e o ranking dos municípios.
+- **Cartões:** um cartão por indicador, agrupados por tema.
+- **Tabela comparativa:** os 217 municípios com CAF, PAA e PNAE lado a lado, ordenável, com barra no fundo das células.
+- **Baixar planilha (.xlsx):** abas Leia-me, Resumo, Municipios, Evolucao_estado e Evolucao_municipios.
+- **Tabela comparativa, ano a ano:** cada indicador do PNAE pode ser visto com um ano por coluna.
 
 ## Tecnologias
 
@@ -109,7 +147,9 @@ A plataforma é um único arquivo `index.html`, com todos os dados embutidos. N�
 
 ```
 caf-ma/
-├── index.html   # plataforma completa (dados, mapa e análises)
+├── index.html                       # plataforma completa (dados, mapa e análises)
+├── observatorio_caf_maranhao.ipynb  # notebook do CAF para o Google Colab
+├── dados_municipios_maranhao.csv    # base municipal (lida pelo notebook)
 ├── README.md
 └── LICENSE
 ```
