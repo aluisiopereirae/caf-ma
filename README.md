@@ -128,6 +128,13 @@ Nenhum valor é estimado: o que a planilha oficial não traz fica vazio.
 - **PNAE:** o notebook baixa as 12 planilhas anuais do FNDE (2011 a 2022), fica só com as prefeituras do Maranhão, recalcula o percentual de compras da agricultura familiar e confere com o publicado. A plataforma mostra a série anual, o gráfico do mínimo legal de 30% e quantas prefeituras atingiram o mínimo em cada ano. Os dados são preliminares, segundo o FNDE, e não há planilha publicada depois de 2022.
 - **PAA:** a fonte municipal oficial é a API MiSocial do MDS. O notebook tenta lê-la e, se estiver fora do ar, avisa e segue. Os dados também podem ser exportados do VIS DATA e carregados na aba da plataforma.
 
+## Prioridade, sucesso e perfil dos municípios
+
+- **Perfil de cada município** (ficha do mapa e cartões): 💸 pobreza, 🍽 fome, 🌾 lavoura, 🪶 terras indígenas, ⚫ quilombolas, 🏘 assentamentos, 👩‍🌾 CAF, 💰 PIB, 👥 população, 📚 alfabetização e 🍎 PNAE, com a posição do município no estado. Inclui também 📈 IDHM 2010 (PNUD, com renda, longevidade e educação), 🌳 matas naturais nos estabelecimentos agropecuários (Censo Agro 2017; 38 municípios com valor sigiloso) e 🐄 rebanho bovino (PPM 2025). O PIB foi atualizado para 2023.
+- **Índice de prioridade (0 a 100):** pesos iguais para risco de insegurança alimentar, pobreza, analfabetismo, renda, CAF por estabelecimento da AF e PNAE 2020–2022. Quartis formam os grupos P1 a P4.
+- **Sucesso consistente:** queda de 5 p.p. ou mais no risco (2024→2025) e PNAE com 30% ou mais em 3 dos 5 anos de 2018 a 2022 (40 municípios). **Casos críticos:** alta de 3 p.p. ou mais e PNAE 2022 abaixo de 30% (14 municípios).
+- **O que distingue sucesso de piora:** teste de Mann-Whitney sobre 14 indicadores. Pobreza, renda, PIB por habitante, densidade da AF e presença quilombola diferem; PNAE e CAF por estabelecimento, não.
+
 ## Aba CAF · PAA · PNAE
 
 - **Gráficos e comparações:** séries no tempo (CAF, PNAE de 2011 a 2022 e PAA de 2011 a 2025), todas as séries juntas em índice (primeiro período = 100), o gráfico do mínimo legal de 30% do PNAE com o número de prefeituras que o atingiram, a composição do CAF, a comparação por grupos e o ranking dos municípios.
